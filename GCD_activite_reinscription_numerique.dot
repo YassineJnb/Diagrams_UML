@@ -1,0 +1,34 @@
+digraph G {
+rankdir=TB; splines=ortho; nodesep=0.55; ranksep=0.4; bgcolor="white"; pad=0.4;
+node [fontname="DejaVu Sans" fontsize=9]; edge [fontname="DejaVu Sans" fontsize=8 arrowsize=0.7];
+labelloc=t; label=<<B>Diagramme d'activité UML — Réinscription en doctorat via la plateforme GCD (version numérique)</B>>; fontname="DejaVu Sans"; fontsize=15;
+s [shape=circle style=filled fillcolor=black label="" width=0.28 fixedsize=true];
+n1 [shape=box style="rounded,filled" fillcolor="#FCE4EC" label=<<B>1. Accès au module de réinscription</B><BR/>Connexion au compte GCD, onglet « Réinscription annuelle »> margin="0.14,0.07"];
+n2 [shape=box style="rounded,filled" fillcolor="#FCE4EC" label=<<B>2. Saisie du dossier</B><BR/>Année de doctorat (2e à 6e), avancement, résumé d'activité,<BR/>publications et communications> margin="0.14,0.07"];
+d1 [shape=diamond style=filled fillcolor=white label="Doctorant en dérogation\n(4e année ou plus) ?" fontsize=8.5 margin="0.02,0.02"];
+n3 [shape=box style="rounded,filled" fillcolor="#FCE4EC" label=<<B>Renseignement de la dérogation</B><BR/>Motif détaillé (15 caractères minimum)<BR/>et avancement du manuscrit> margin="0.14,0.07"];
+n4 [shape=box style="rounded,filled" fillcolor="#EEEEEE" label=<<B>3. Validation des règles</B><BR/>Année valide ; si dérogation : motif renseigné<BR/>et avancement d'au moins 40 %> margin="0.14,0.07"];
+d2 [shape=diamond style=filled fillcolor=white label="Dossier\nvalide ?" fontsize=8.5 margin="0.02,0.02"];
+n5 [shape=box style="rounded,filled" fillcolor="#EEEEEE" label=<<B>4. Enregistrement du dossier</B><BR/>Sauvegarde dans la base (statut « Soumise »)> margin="0.14,0.07"];
+n6 [shape=box style="rounded,filled,dashed" fillcolor="#DDEBF7" label=<<B>5. Approbation de l'encadrant</B><BR/>Non implémentée dans le code actuel> margin="0.14,0.07"];
+n7 [shape=box style="rounded,filled,dashed" fillcolor="#E2F0D9" label=<<B>6. Approbation de la structure</B><BR/>Non implémentée dans le code actuel> margin="0.14,0.07"];
+n8 [shape=box style="rounded,filled,dashed" fillcolor="#FDEBD0" label=<<B>7. Approbation du directeur du CED</B><BR/>Non implémentée dans le code actuel> margin="0.14,0.07"];
+n9 [shape=box style="rounded,filled,dashed" fillcolor="#C8E6C9" label=<<B>Réinscription acceptée</B><BR/>Statut « Approuvée par le CED »> margin="0.14,0.07"];
+e [shape=doublecircle style=filled fillcolor=black label="" width=0.22 fixedsize=true];
+s -> n1 [];
+n1 -> n2 [];
+n2 -> d1 [];
+d1 -> n3 [xlabel="[oui]"];
+d1 -> n4 [xlabel="[non]"];
+n3 -> n4 [];
+n4 -> d2 [];
+d2 -> n2 [xlabel="[non]" style=dashed constraint=false];
+d2 -> n5 [xlabel="[oui]"];
+n5 -> n6 [];
+n6 -> n7 [];
+n7 -> n8 [];
+n8 -> n9 [];
+n9 -> e [];
+legend [shape=plain label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="6" STYLE="rounded" COLOR="#888888"><TR><TD COLSPAN="5"><B>Légende — acteurs</B></TD></TR><TR><TD BGCOLOR="#FCE4EC" STYLE="rounded" CELLPADDING="6">Doctorant</TD><TD BGCOLOR="#EEEEEE" STYLE="rounded" CELLPADDING="6">Plateforme GCD (système)</TD><TD BGCOLOR="#DDEBF7" STYLE="rounded" CELLPADDING="6">Directeur de thèse</TD><TD BGCOLOR="#E2F0D9" STYLE="rounded" CELLPADDING="6">Chef de structure</TD><TD BGCOLOR="#FDEBD0" STYLE="rounded" CELLPADDING="6">Directeur du CED</TD></TR></TABLE>>];
+e -> legend [style=invis];
+}
